@@ -17,6 +17,8 @@ export interface Service {
     sourceUrl: string
   }[]
   color: string
+  /** Visible questions and answers; also published as FAQPage structured data. Keep answers factual. */
+  faqs: { question: string; answer: string }[]
 }
 
 const services: Service[] = [
@@ -40,6 +42,11 @@ const services: Service[] = [
     image: '/images/windows.png',
     galleryImages: ['/images/windows.png', '/images/windows1.png'],
     color: '#1a4d2e',
+    faqs: [
+      { question: "Does DryStone supply and install aluminium windows?", answer: "Yes. DryStone offers a full supply-and-install service for aluminium windows, including measuring, flashing and finishing each installation to trade standard." },
+      { question: "Which aluminium window styles are available?", answer: "Sliding, casement, awning and bi-fold configurations are available, including large-format and slimline frames. Powder-coat colour matching is available." },
+      { question: "Are the windows suitable for new builds and renovations?", answer: "Yes. Windows are custom sized for new builds and renovations, for both residential and commercial projects. Thermally broken profiles are available to improve energy efficiency." },
+    ],
   },
   {
     id: 'wooden-door-installation',
@@ -81,6 +88,11 @@ const services: Service[] = [
       },
     ],
     color: '#1a4d2e',
+    faqs: [
+      { question: "What sizes of timber doors does DryStone install?", answer: "The service includes 2.4-metre-high internal timber doors and 3-metre-high pivot entry doors with flush cladding. Fitting requirements are reviewed for each opening." },
+      { question: "What does a wooden door installation include?", answer: "DryStone measures the opening, fits and hangs the door, aligns it, and installs the agreed hinges, handles and locking hardware. External doors also include threshold and weather-seal fitting." },
+      { question: "Can you replace existing doors?", answer: "Yes. DryStone installs doors in new builds and as replacement installations in existing homes." },
+    ],
   },
   {
     id: 'flooring',
@@ -102,6 +114,11 @@ const services: Service[] = [
     image: '/images/flooring.jpeg',
     galleryImages: ['/images/flooring.jpeg'],
     color: '#2a6b41',
+    faqs: [
+      { question: "Which flooring systems does DryStone install?", answer: "DryStone installs Hebel PowerFloor, AAC panel flooring systems and XCEM concrete solutions, including polished concrete finishes." },
+      { question: "Can AAC or Hebel flooring be used upstairs?", answer: "Yes. The systems DryStone installs are suitable for upper-storey and ground-floor applications." },
+      { question: "What are the benefits of Hebel and AAC flooring?", answer: "These systems offer structural performance, thermal mass, acoustic insulation and fire resistance, with rapid installation timelines." },
+    ],
   },
   {
     id: 'wall-cladding',
@@ -123,6 +140,11 @@ const services: Service[] = [
     image: '/images/wallcladding.jpg',
     galleryImages: ['/images/wallcladding.jpg', '/images/wallcladding1.jpg'],
     color: '#0f2e1a',
+    faqs: [
+      { question: "Which wall cladding systems does DryStone install?", answer: "DryStone installs Hebel PowerPanel, AAC block and Bison precast concrete cladding systems for exterior and interior walls on residential and commercial facades." },
+      { question: "Is AAC wall cladding non-combustible?", answer: "AAC and Hebel panels are non-combustible, and BAL-rated options are available for bushfire-prone sites." },
+      { question: "What finishes can be applied to the cladding?", answer: "The panels are precision cut for clean reveals and joints, and are suitable for render, paint or textured finishes." },
+    ],
   },
   {
     id: 'rendering',
@@ -144,6 +166,11 @@ const services: Service[] = [
     image: '/images/render.jpg',
     galleryImages: ['/images/render.jpg'],
     color: '#1a4d2e',
+    faqs: [
+      { question: "What types of render does DryStone apply?", answer: "DryStone applies acrylic and polymer render systems, sand-and-cement and traditional lime render, and textured and feature wall finishes." },
+      { question: "Which surfaces can be rendered?", answer: "Render systems are matched to the substrate, including Hebel, brick, masonry and compressed sheet, for internal and external surfaces." },
+      { question: "Do you take on heritage or remediation rendering?", answer: "Yes. The rendering service covers new construction, renovation, heritage and remediation work." },
+    ],
   },
   {
     id: 'project-management',
@@ -182,6 +209,11 @@ const services: Service[] = [
       },
     ],
     color: '#b85f1b',
+    faqs: [
+      { question: "What does DryStone's construction project management include?", answer: "Pre-construction planning and programme development, trade, supplier and site coordination, budget and progress tracking, quality checks at key stages, client reporting, and completion, defects and handover coordination." },
+      { question: "Can DryStone manage a single trade package instead of a whole build?", answer: "Yes. DryStone offers end-to-end residential project management as well as coordination for individual trade and service packages." },
+      { question: "Will I have one point of contact?", answer: "Yes. DryStone gives clients one clear point of contact throughout the build." },
+    ],
   },
   {
     id: 'new-home-construction',
@@ -207,6 +239,11 @@ const services: Service[] = [
       '/images/project-management-site.jpg',
     ],
     color: '#0f2e1a',
+    faqs: [
+      { question: "Does DryStone build complete residential homes?", answer: "Yes. DryStone delivers complete residential home construction, including architectural and custom builds, alongside its specialist trade services." },
+      { question: "What residential building experience does DryStone have?", answer: "DryStone has completed three residential homes and has commenced a new architectural residence." },
+      { question: "Who does DryStone work with on new homes?", answer: "DryStone works closely with homeowners and design teams, coordinating planning, procurement and trades through to final handover." },
+    ],
   },
 ]
 

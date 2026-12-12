@@ -30,7 +30,7 @@ export function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="section-label mb-5">Our services</h4>
+            <h2 className="section-label mb-5">Our services</h2>
             <ul className="space-y-3">
               {services.map((s) => (
                 <li key={s.id}>
@@ -49,7 +49,7 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="section-label mb-5">Get in touch</h4>
+            <h2 className="section-label mb-5">Get in touch</h2>
             <ul className="space-y-4">
               <li>
                 <a
@@ -59,7 +59,7 @@ export function Footer() {
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="shrink-0 mt-0.5 text-[#e67e22]">
                     <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
                   </svg>
-                  +61 481 00 3030 
+                  0481 003 030
                 </a>
               </li>
               <li>

@@ -6,9 +6,17 @@
   font-display: swap;
   src: url('/fonts/michroma-400.ttf') format('truetype');
 }
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin-variable.woff2') format('woff2');
+}
 
 :root {
   --brand-font: 'Michroma', sans-serif;
+  --body-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --forest: #1a4d2e;
   --forest-dark: #0f2e1a;
   --forest-light: #2a6b41;
@@ -682,4 +690,28 @@ em, .hero-second-line { font-style: normal; }
  .image-label { padding-inline: 16px; }
  .showcase-content { padding-bottom: 190px; }
  .showcase { min-height: 880px; }
+}
+
+/* Typography system: Michroma (brand display) for headings and short labels; Inter for reading text.
+   Body copy is at least 16px, supporting text at least 12px, and line length is held near 60–75 characters. */
+body, p, li, summary, label, input, select, textarea, figcaption, .form-input, .faq-list p { font-family: var(--body-font); }
+body { line-height: 1.7; font-feature-settings: 'cv11', 'ss01'; }
+p, li { line-height: 1.7; }
+h1, h2, h3, h4, .eyebrow, .section-label, .btn-primary, .btn-outline, .nav-link, .site-header nav a, .header-phone,
+.footer-signature > span, .footer-signature > p, .slide-tabs button, .slide-count, .scroll-note, .collection-number,
+.collection-tag, .image-label, .text-link, .process-step > span, .journey-stages li > span { font-family: var(--brand-font); }
+.showcase-description, .heading-aside p, .story-copy > p:not(.eyebrow), .management-feature-copy > p:not(.eyebrow), .process-intro,
+.service-detail-grid p, .service-hero p, .contact-hero p, .enquiry-section p:not(.eyebrow), .service-enquiry p { line-height: 1.7; }
+.faq-list summary { font-family: var(--body-font); font-weight: 600; font-size: 17px; }
+.faq-list p { font-size: 16px; line-height: 1.75; }
+.service-detail-grid li { font-size: 16px; line-height: 1.6; }
+.collection-caption p { font-size: 15px; line-height: 1.6; }
+.contact-main label > span:first-child { font-weight: 600; }
+.hero-services { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; max-width: 760px; }
+.hero-services a { font-family: var(--body-font); font-size: 14px; font-weight: 500; color: #fff; padding: 7px 14px; border: 1px solid #ffffff55; background: #0f2e1a55; transition: background .2s, border-color .2s; }
+.hero-services a:hover { background: var(--forest); border-color: var(--amber); }
+@media (max-width: 640px) { .hero-services { display: none; } }
+@media (min-width: 641px) {
+ .showcase { min-height: 860px; }
+ .showcase-content { padding-top: 120px; padding-bottom: 170px; }
 }
