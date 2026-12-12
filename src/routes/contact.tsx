@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import serviceData from '@/data/services'
 import { pageSeo } from '@/lib/seo'
@@ -8,7 +8,7 @@ export const Route = createFileRoute('/contact')({
   validateSearch: (search: Record<string, unknown>): { service?: string } => ({
     service: typeof search.service === 'string' && serviceData.some((item) => item.id === search.service) ? search.service : undefined,
   }),
-  head: () => pageSeo({ title: 'Request a Construction Quote in NSW | DryStone', description: 'Tell DryStone about your NSW building project. Enquire about residential construction, project management or specialist trade installation. Call 0481 003 030.', path: '/contact' }),
+  head: () => pageSeo({ title: 'Request a Building & Construction Quote NSW | DryStone', description: 'Request a no-obligation quote for a new home, project management, windows, doors, flooring, cladding or rendering in NSW. Call 0481 003 030.', path: '/contact' }),
 })
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error'
@@ -98,7 +98,7 @@ function ContactPage() {
             no-obligation quote — usually within 24 hours.
           </p>
         </div>
-        <img className="contact-hero-image" src="/images/new-home-interior.jpeg" alt="Thoughtfully finished residential interior" />
+        <img className="contact-hero-image" fetchPriority="high" src="/.netlify/images?url=%2Fimages%2Fnew-home-interior.jpeg&w=1280&q=72" alt="Thoughtfully finished residential interior" />
       </section>
 
       {/* Main */}
@@ -121,7 +121,7 @@ function ContactPage() {
                 {[
                   {
                     label: 'Phone',
-                    value: '+61 481 00 3030',
+                    value: '0481 003 030',
                     href: 'tel:+61481003030',
                     iconPath: 'M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z',
                   },
@@ -159,6 +159,19 @@ function ContactPage() {
                   </div>
                 ))}
               </div>
+
+              <nav aria-labelledby="contact-services-heading">
+                <h3 id="contact-services-heading" className="text-lg font-bold text-[#0f2e1a] mb-3">Explore our services</h3>
+                <ul className="space-y-2">
+                  {serviceData.map((service) => (
+                    <li key={service.id}>
+                      <Link to="/services/$serviceId" params={{ serviceId: service.id }} className="text-[15px] text-[#1a4d2e] underline underline-offset-4 hover:text-[#e67e22]">
+                        {service.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             </div>
 
             {/* Form */}

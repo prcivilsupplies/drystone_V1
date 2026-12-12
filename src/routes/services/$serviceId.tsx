@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import services from '@/data/services'
 import { ProjectJourney } from '@/components/ProjectJourney'
 import { ArrowUpRight } from 'lucide-react'
-import { pageSeo } from '@/lib/seo'
+import { pageSeo, responsiveImage, phoneHref } from '@/lib/seo'
 
 export const Route = createFileRoute('/services/$serviceId')({
   component: ServicePage,
@@ -14,7 +14,7 @@ export const Route = createFileRoute('/services/$serviceId')({
   head: ({ params }) => {
     const service = services.find((item) => item.id === params.serviceId)
     if (!service) return { meta: [{ title: 'Service not found | DryStone' }, { name: 'robots', content: 'noindex' }] }
-    return pageSeo({ title: `${service.shortName} NSW | DryStone`, description: `${service.description} Serving NSW.`, path: `/services/${service.id}`, image: service.image, service })
+    return pageSeo({ title: service.seoTitle, description: service.seoDescription, path: `/services/${service.id}`, image: service.image, imageAlt: service.imageExamples?.[0].alt ?? `${service.name} by DryStone Construction`, service, faqs: service.faqs })
   },
 })
 
@@ -35,16 +35,16 @@ function ServicePage() {
       >
         <div className="page-width service-hero-content">
           <div className="max-w-2xl">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 text-white/50 hover:text-white text-xs tracking-normal font-semibold mb-6 transition-colors"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z" />
-              </svg>
-              Back to home
-            </Link>
-            <span className="section-label">    DryStone Construction</span>
+            <nav aria-label="Breadcrumb" className="mb-6">
+              <ol className="flex flex-wrap items-center gap-2 text-white/60 text-xs font-semibold">
+                <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
+                <li aria-hidden="true">/</li>
+                <li><a href="/#services" className="hover:text-white transition-colors">Services</a></li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" className="text-white/90">{service.shortName}</li>
+              </ol>
+            </nav>
+            <span className="section-label">DryStone Construction · NSW</span>
             <h1
               className="mt-3 text-4xl sm:text-5xl lg:text-7xl font-black text-white leading-tight"
             >
@@ -52,6 +52,9 @@ function ServicePage() {
             </h1>
             <p className="mt-4 text-white/70 text-lg max-w-lg leading-relaxed">
               {service.tagline}
+            </p>
+            <p className="mt-3 text-white/80 text-base max-w-xl leading-relaxed">
+              {service.description} Available to homeowners, builders and design teams across New South Wales.
             </p>
           </div>
         </div>
@@ -71,7 +74,7 @@ function ServicePage() {
                   </p>
                   {service.imageExamples.map((example) => (
                     <figure key={example.image} className="overflow-hidden rounded-none border border-[#e0dbd4]">
-                      <img src={example.image} alt={example.alt} loading="lazy" className="block w-full h-auto" />
+                      <img {...responsiveImage(example.image, '(max-width: 1024px) 100vw, 50vw')} alt={example.alt} loading="lazy" decoding="async" className="block w-full h-auto" />
                       <figcaption className="bg-[#f5f2ed] px-5 py-4 text-sm text-[#0f2e1a]">
                         <p>{example.caption}</p>
                         {example.sourceUrl && <a href={example.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-xs underline underline-offset-4">
@@ -85,8 +88,10 @@ function ServicePage() {
                 <>
               <div className="rounded-none overflow-hidden aspect-[4/3]">
                 <img
-                  src={service.image}
-                  alt={service.name}
+                  {...responsiveImage(service.image, '(max-width: 1024px) 100vw, 50vw')}
+                  alt={`${service.name} by DryStone Construction`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -95,8 +100,10 @@ function ServicePage() {
                   {service.galleryImages.slice(1).map((img, i) => (
                     <div key={i} className="rounded-none overflow-hidden aspect-[4/3]">
                       <img
-                        src={img}
-                        alt={`${service.name} gallery ${i + 2}`}
+                        {...responsiveImage(img, '(max-width: 1024px) 50vw, 25vw')}
+                        alt={`${service.shortName} project example ${i + 2} by DryStone Construction`}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -120,11 +127,25 @@ function ServicePage() {
                 {service.longDescription}
               </p>
 
-              <h3
-                className="text-lg font-bold text-[#0f2e1a] mb-4"
+              <p className="text-[#5a5a56] leading-relaxed mb-8">
+                Often combined with{' '}
+                {service.relatedIds.map((id, i) => {
+                  const related = services.find((item) => item.id === id)
+                  if (!related) return null
+                  return (
+                    <span key={id}>
+                      {i > 0 && (i === service.relatedIds.length - 1 ? ' and ' : ', ')}
+                      <Link to="/services/$serviceId" params={{ serviceId: id }} className="text-[#1a4d2e] underline underline-offset-4 hover:text-[#e67e22]">
+                        {related.name}
+                      </Link>
+                    </span>
+                  )
+                })}
+                . You can also <Link to="/contact" search={{ service: service.id }} className="text-[#1a4d2e] underline underline-offset-4 hover:text-[#e67e22]">request a {service.shortName.toLowerCase()} quote</Link> online.
+              </p>
 
-              >
-                What’s included
+              <h3 className="text-lg font-bold text-[#0f2e1a] mb-4">
+                What’s included in {service.shortName.toLowerCase()}
               </h3>
               <ul className="space-y-3 mb-10">
                 {service.features.map((feature) => (
@@ -145,9 +166,9 @@ function ServicePage() {
 
               <div className="flex flex-wrap gap-4">
                 <Link to="/contact" search={{ service: service.id }} className="btn-primary">
-                  Get a quote
+                  Get a {service.shortName.toLowerCase()} quote
                 </Link>
-                <a href="tel:+61481003030" className="btn-primary" style={{ background: 'var(--forest)' }}>
+                <a href={phoneHref} className="btn-primary" style={{ background: 'var(--forest)' }}>
                   Call us
                 </a>
               </div>
@@ -157,6 +178,27 @@ function ServicePage() {
       </section>
 
       {service.id === 'project-management' && <ProjectJourney />}
+
+      {/* FAQs */}
+      <section className="project-faq section-space" style={{ background: "#fff" }} aria-labelledby="service-faq-heading">
+        <div className="page-width">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">Common questions</p>
+              <h2 id="service-faq-heading">{service.shortName} FAQs.</h2>
+            </div>
+            <p className="heading-aside">Can’t see your question? Call <a href={phoneHref} className="underline underline-offset-4">0481 003 030</a> or send an enquiry.</p>
+          </div>
+          <div className="faq-list">
+            {service.faqs.map((faq) => (
+              <details key={faq.question}>
+                <summary>{faq.question}</summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Other Services */}
       <section className="related-services section-space" style={{ background: '#f5f2ed' }}>
@@ -177,8 +219,10 @@ function ServicePage() {
                 className="service-card group relative overflow-hidden rounded-none block min-h-[200px]"
               >
                 <img
-                  src={s.image}
-                  alt={s.name}
+                  {...responsiveImage(s.image, '(max-width: 640px) 100vw, 33vw', [480, 828])}
+                  alt={s.imageExamples?.[0].alt ?? `${s.name} by DryStone Construction`}
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0f2e1a] via-[#0f2e1a]/30 to-transparent" />

@@ -6,8 +6,10 @@ The website follows Google's documented Search Essentials: crawlable service pag
 
 - Each public page has its own title, description, production canonical URL and social-sharing metadata.
 - Organisation, website, page, service and breadcrumb structured data describes the existing business and services. No address, hours, reviews, qualifications or ratings were invented. Local Business rich-result markup was deliberately omitted because a verified street address is not available.
-- `/robots.txt` points to `/sitemap.xml`, which lists all nine public pages. Regenerate the sitemap with `node --experimental-strip-types scripts/generate-sitemap.mjs` after adding or removing services.
-- Frequently asked project questions are visible to visitors, without claiming eligibility for Google FAQ rich results.
+- `/robots.txt` points to `/sitemap.xml`, which lists all nine public pages with their images. Regenerate the sitemap and `llms.txt` with `node --experimental-strip-types scripts/generate-sitemap.mjs` after adding or removing services.
+- Frequently asked questions are visible on the homepage and on every service page, and are also described as FAQPage structured data. Google currently shows FAQ rich results only for a few authoritative sites, so the markup mainly helps search and AI engines understand the answers.
+- Generative engine optimisation (GEO): `/llms.txt` gives AI assistants a plain-text, factual summary of the business, services and FAQs, generated from the same service data. `robots.txt` explicitly allows the major AI search crawlers. Service pages open with an answer-first summary and a visible breadcrumb.
+- Raster images are served through Netlify Image CDN with responsive sizes and automatic WebP/AVIF, and long-lived cache headers apply to fonts and images, improving Core Web Vitals.
 - The project enquiry form submits to Netlify Forms with a honeypot, real success and failure handling, a service selector and optional campaign source fields. Service-page quote links preselect the relevant service.
 - Fonts are self-hosted. The planning photo is a real photograph with the shirt branding edited for illustration, not proof of DryStone staffing or completed work.
 
