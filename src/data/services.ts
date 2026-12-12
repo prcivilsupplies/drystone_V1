@@ -17,6 +17,11 @@ export interface Service {
     sourceUrl: string
   }[]
   color: string
+  /** Search result title (under 60 characters) and meta description (under 155 characters). */
+  seoTitle: string
+  seoDescription: string
+  /** Related services linked from this page's body copy. */
+  relatedIds: string[]
   /** Visible questions and answers; also published as FAQPage structured data. Keep answers factual. */
   faqs: { question: string; answer: string }[]
 }
@@ -42,6 +47,9 @@ const services: Service[] = [
     image: '/images/windows.png',
     galleryImages: ['/images/windows.png', '/images/windows1.png'],
     color: '#1a4d2e',
+    seoTitle: "Aluminium Windows Supply & Installation NSW | DryStone",
+    seoDescription: "Aluminium windows supplied and installed across NSW: sliding, casement, awning and bi-fold, thermally broken frames and powder-coat colours. Get a quote.",
+    relatedIds: ["new-home-construction", "wooden-door-installation", "wall-cladding"],
     faqs: [
       { question: "Does DryStone supply and install aluminium windows?", answer: "Yes. DryStone offers a full supply-and-install service for aluminium windows, including measuring, flashing and finishing each installation to trade standard." },
       { question: "Which aluminium window styles are available?", answer: "Sliding, casement, awning and bi-fold configurations are available, including large-format and slimline frames. Powder-coat colour matching is available." },
@@ -88,6 +96,9 @@ const services: Service[] = [
       },
     ],
     color: '#1a4d2e',
+    seoTitle: "Timber Pivot & Internal Door Installation NSW | DryStone",
+    seoDescription: "Timber door installation in NSW: 2.4 m internal doors and 3 m flush-clad pivot entry doors, fitted with hardware and weather seals. Request a quote.",
+    relatedIds: ["aluminium-windows", "new-home-construction", "rendering"],
     faqs: [
       { question: "What sizes of timber doors does DryStone install?", answer: "The service includes 2.4-metre-high internal timber doors and 3-metre-high pivot entry doors with flush cladding. Fitting requirements are reviewed for each opening." },
       { question: "What does a wooden door installation include?", answer: "DryStone measures the opening, fits and hangs the door, aligns it, and installs the agreed hinges, handles and locking hardware. External doors also include threshold and weather-seal fitting." },
@@ -114,6 +125,9 @@ const services: Service[] = [
     image: '/images/flooring.jpeg',
     galleryImages: ['/images/flooring.jpeg'],
     color: '#2a6b41',
+    seoTitle: "Hebel & AAC Concrete Flooring Installers NSW | DryStone",
+    seoDescription: "Hebel PowerFloor, AAC panel and XCEM concrete flooring installed across NSW for upper and ground floors. Thermal, acoustic and fire resistant.",
+    relatedIds: ["wall-cladding", "new-home-construction", "project-management"],
     faqs: [
       { question: "Which flooring systems does DryStone install?", answer: "DryStone installs Hebel PowerFloor, AAC panel flooring systems and XCEM concrete solutions, including polished concrete finishes." },
       { question: "Can AAC or Hebel flooring be used upstairs?", answer: "Yes. The systems DryStone installs are suitable for upper-storey and ground-floor applications." },
@@ -140,6 +154,9 @@ const services: Service[] = [
     image: '/images/wallcladding.jpg',
     galleryImages: ['/images/wallcladding.jpg', '/images/wallcladding1.jpg'],
     color: '#0f2e1a',
+    seoTitle: "Hebel, AAC & Concrete Wall Cladding NSW | DryStone",
+    seoDescription: "Hebel PowerPanel, AAC block and Bison precast wall cladding installed in NSW. Non-combustible, BAL-rated options, ready for render or paint.",
+    relatedIds: ["rendering", "flooring", "new-home-construction"],
     faqs: [
       { question: "Which wall cladding systems does DryStone install?", answer: "DryStone installs Hebel PowerPanel, AAC block and Bison precast concrete cladding systems for exterior and interior walls on residential and commercial facades." },
       { question: "Is AAC wall cladding non-combustible?", answer: "AAC and Hebel panels are non-combustible, and BAL-rated options are available for bushfire-prone sites." },
@@ -166,6 +183,9 @@ const services: Service[] = [
     image: '/images/render.jpg',
     galleryImages: ['/images/render.jpg'],
     color: '#1a4d2e',
+    seoTitle: "Acrylic, Lime & Hebel Rendering Services NSW | DryStone",
+    seoDescription: "Professional rendering in NSW: acrylic, sand-and-cement, lime and textured finishes for Hebel, brick and masonry, including heritage work.",
+    relatedIds: ["wall-cladding", "new-home-construction", "flooring"],
     faqs: [
       { question: "What types of render does DryStone apply?", answer: "DryStone applies acrylic and polymer render systems, sand-and-cement and traditional lime render, and textured and feature wall finishes." },
       { question: "Which surfaces can be rendered?", answer: "Render systems are matched to the substrate, including Hebel, brick, masonry and compressed sheet, for internal and external surfaces." },
@@ -209,6 +229,9 @@ const services: Service[] = [
       },
     ],
     color: '#b85f1b',
+    seoTitle: "Construction Project Management NSW | DryStone",
+    seoDescription: "Construction project management in NSW: planning, trade and supplier coordination, budget tracking, quality checks and handover. One point of contact.",
+    relatedIds: ["new-home-construction", "wall-cladding", "aluminium-windows"],
     faqs: [
       { question: "What does DryStone's construction project management include?", answer: "Pre-construction planning and programme development, trade, supplier and site coordination, budget and progress tracking, quality checks at key stages, client reporting, and completion, defects and handover coordination." },
       { question: "Can DryStone manage a single trade package instead of a whole build?", answer: "Yes. DryStone offers end-to-end residential project management as well as coordination for individual trade and service packages." },
@@ -239,6 +262,9 @@ const services: Service[] = [
       '/images/project-management-site.jpg',
     ],
     color: '#0f2e1a',
+    seoTitle: "Custom & Architectural New Home Builds NSW | DryStone",
+    seoDescription: "Custom and architectural new home builds across NSW, from planning and trade coordination to handover, backed by AAC, window and rendering expertise.",
+    relatedIds: ["project-management", "wall-cladding", "aluminium-windows"],
     faqs: [
       { question: "Does DryStone build complete residential homes?", answer: "Yes. DryStone delivers complete residential home construction, including architectural and custom builds, alongside its specialist trade services." },
       { question: "What residential building experience does DryStone have?", answer: "DryStone has completed three residential homes and has commenced a new architectural residence." },

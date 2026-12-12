@@ -61,6 +61,8 @@ export function pageSeo({ title, description, path, image = '/images/new-home-ex
 }) {
   const url = `${siteUrl}${path}`
   const imageUrl = `${siteUrl}${image}`
+  // 1200×630 crop (1.91:1) — the size Facebook, LinkedIn, X and messaging apps use for large preview cards.
+  const cardImage = `${siteUrl}/.netlify/images?url=${encodeURIComponent(image)}&w=1200&h=630&fit=cover&fm=jpg&q=80`
   const graph: Record<string, unknown>[] = [{
     '@type': path === '/contact' ? 'ContactPage' : 'WebPage', '@id': `${url}#webpage`,
     url, name: title, description, inLanguage: 'en-AU',
@@ -93,12 +95,16 @@ export function pageSeo({ title, description, path, image = '/images/new-home-ex
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
       { property: 'og:url', content: url },
-      { property: 'og:image', content: imageUrl },
+      { property: 'og:image', content: cardImage },
+      { property: 'og:image:secure_url', content: cardImage },
+      { property: 'og:image:type', content: 'image/jpeg' },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
       { property: 'og:image:alt', content: imageAlt },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: title },
       { name: 'twitter:description', content: description },
-      { name: 'twitter:image', content: imageUrl },
+      { name: 'twitter:image', content: cardImage },
       { name: 'twitter:image:alt', content: imageAlt },
     ],
     links: [{ rel: 'canonical', href: url }],

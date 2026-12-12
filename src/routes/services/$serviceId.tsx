@@ -14,7 +14,7 @@ export const Route = createFileRoute('/services/$serviceId')({
   head: ({ params }) => {
     const service = services.find((item) => item.id === params.serviceId)
     if (!service) return { meta: [{ title: 'Service not found | DryStone' }, { name: 'robots', content: 'noindex' }] }
-    return pageSeo({ title: `${service.shortName} NSW | DryStone`, description: `${service.description} Serving NSW.`, path: `/services/${service.id}`, image: service.image, imageAlt: service.imageExamples?.[0].alt ?? `${service.name} by DryStone Construction`, service, faqs: service.faqs })
+    return pageSeo({ title: service.seoTitle, description: service.seoDescription, path: `/services/${service.id}`, image: service.image, imageAlt: service.imageExamples?.[0].alt ?? `${service.name} by DryStone Construction`, service, faqs: service.faqs })
   },
 })
 
@@ -90,6 +90,8 @@ function ServicePage() {
                 <img
                   {...responsiveImage(service.image, '(max-width: 1024px) 100vw, 50vw')}
                   alt={`${service.name} by DryStone Construction`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -125,6 +127,23 @@ function ServicePage() {
                 {service.longDescription}
               </p>
 
+              <p className="text-[#5a5a56] leading-relaxed mb-8">
+                Often combined with{' '}
+                {service.relatedIds.map((id, i) => {
+                  const related = services.find((item) => item.id === id)
+                  if (!related) return null
+                  return (
+                    <span key={id}>
+                      {i > 0 && (i === service.relatedIds.length - 1 ? ' and ' : ', ')}
+                      <Link to="/services/$serviceId" params={{ serviceId: id }} className="text-[#1a4d2e] underline underline-offset-4 hover:text-[#e67e22]">
+                        {related.name}
+                      </Link>
+                    </span>
+                  )
+                })}
+                . You can also <Link to="/contact" search={{ service: service.id }} className="text-[#1a4d2e] underline underline-offset-4 hover:text-[#e67e22]">request a {service.shortName.toLowerCase()} quote</Link> online.
+              </p>
+
               <h3 className="text-lg font-bold text-[#0f2e1a] mb-4">
                 What’s included in {service.shortName.toLowerCase()}
               </h3>
@@ -147,7 +166,7 @@ function ServicePage() {
 
               <div className="flex flex-wrap gap-4">
                 <Link to="/contact" search={{ service: service.id }} className="btn-primary">
-                  Get a quote
+                  Get a {service.shortName.toLowerCase()} quote
                 </Link>
                 <a href={phoneHref} className="btn-primary" style={{ background: 'var(--forest)' }}>
                   Call us
@@ -201,7 +220,7 @@ function ServicePage() {
               >
                 <img
                   {...responsiveImage(s.image, '(max-width: 640px) 100vw, 33vw', [480, 828])}
-                  alt=""
+                  alt={s.imageExamples?.[0].alt ?? `${s.name} by DryStone Construction`}
                   loading="lazy"
                   decoding="async"
                   className="absolute inset-0 w-full h-full object-cover"

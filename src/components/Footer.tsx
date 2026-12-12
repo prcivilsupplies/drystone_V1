@@ -13,7 +13,9 @@ export function Footer() {
           <div className="lg:col-span-2">
             <img
               src="/images/logo-new.png"
-              alt="DryStone Construction"
+              alt="DryStone Construction logo"
+              loading="lazy"
+              decoding="async"
               className="h-16 w-auto object-contain mb-5"
             />
             <p className="text-white/60 text-sm leading-relaxed max-w-xs">

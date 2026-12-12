@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import serviceData from '@/data/services'
 import { pageSeo } from '@/lib/seo'
@@ -8,7 +8,7 @@ export const Route = createFileRoute('/contact')({
   validateSearch: (search: Record<string, unknown>): { service?: string } => ({
     service: typeof search.service === 'string' && serviceData.some((item) => item.id === search.service) ? search.service : undefined,
   }),
-  head: () => pageSeo({ title: 'Request a Construction Quote in NSW | DryStone', description: 'Tell DryStone about your NSW building project. Enquire about residential construction, project management or specialist trade installation. Call 0481 003 030.', path: '/contact' }),
+  head: () => pageSeo({ title: 'Request a Building & Construction Quote NSW | DryStone', description: 'Request a no-obligation quote for a new home, project management, windows, doors, flooring, cladding or rendering in NSW. Call 0481 003 030.', path: '/contact' }),
 })
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error'
@@ -98,7 +98,7 @@ function ContactPage() {
             no-obligation quote — usually within 24 hours.
           </p>
         </div>
-        <img className="contact-hero-image" src="/.netlify/images?url=%2Fimages%2Fnew-home-interior.jpeg&w=1280&q=72" alt="Thoughtfully finished residential interior" />
+        <img className="contact-hero-image" fetchPriority="high" src="/.netlify/images?url=%2Fimages%2Fnew-home-interior.jpeg&w=1280&q=72" alt="Thoughtfully finished residential interior" />
       </section>
 
       {/* Main */}
@@ -159,6 +159,19 @@ function ContactPage() {
                   </div>
                 ))}
               </div>
+
+              <nav aria-labelledby="contact-services-heading">
+                <h3 id="contact-services-heading" className="text-lg font-bold text-[#0f2e1a] mb-3">Explore our services</h3>
+                <ul className="space-y-2">
+                  {serviceData.map((service) => (
+                    <li key={service.id}>
+                      <Link to="/services/$serviceId" params={{ serviceId: service.id }} className="text-[15px] text-[#1a4d2e] underline underline-offset-4 hover:text-[#e67e22]">
+                        {service.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             </div>
 
             {/* Form */}

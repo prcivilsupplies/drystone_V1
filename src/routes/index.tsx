@@ -6,13 +6,13 @@ import { pageSeo, homeFaqs, responsiveImage } from '@/lib/seo'
 
 export const Route = createFileRoute('/')({
   component: HomePage,
-  head: () => pageSeo({ title: 'New Home Builds & Construction Services NSW | DryStone', description: 'DryStone builds new architectural and custom homes across NSW and supplies and installs windows, timber doors, Hebel/AAC flooring, cladding and rendering. Request a quote.', path: '/', faqs: homeFaqs }),
+  head: () => pageSeo({ title: 'New Home Builds & Construction Services NSW | DryStone', description: 'New home builders in NSW. DryStone builds custom homes and installs aluminium windows, timber doors, Hebel/AAC flooring, cladding and render.', path: '/', faqs: homeFaqs }),
 })
 
 const slides = [
-  { image: '/images/new-home-exterior.jpeg', eyebrow: 'New home builds · NSW', text: 'Architectural and custom residential homes, delivered by one team from the first plans to the final handover.', link: '/services/new-home-construction', label: 'Explore new home builds', caption: 'New home builds' },
-  { image: '/images/new-home-interior.jpeg', eyebrow: 'Specialist building services', text: 'Aluminium windows, timber doors, Hebel and AAC flooring and cladding, and rendering, supplied and installed.', link: '/#services', label: 'View all services', caption: 'Specialist services' },
-  { image: '/images/project-management-drystone.webp', eyebrow: 'Construction project management', text: 'Practical project management with clear communication, from planning through to handover.', link: '/services/project-management', label: 'Explore project management', caption: 'Project management' },
+  { image: '/images/new-home-exterior.jpeg', eyebrow: 'New home builds · NSW', text: 'Architectural and custom residential homes, delivered by one team from the first plans to the final handover.', link: '/services/new-home-construction', label: 'Explore new home builds', caption: 'New home builds', alt: 'Contemporary two-storey residential home exterior built by DryStone Construction' },
+  { image: '/images/new-home-interior.jpeg', eyebrow: 'Specialist building services', text: 'Aluminium windows, timber doors, Hebel and AAC flooring and cladding, and rendering, supplied and installed.', link: '/#services', label: 'View all services', caption: 'Specialist services', alt: 'Light-filled residential interior with timber, window and flooring finishes' },
+  { image: '/images/project-management-drystone.webp', eyebrow: 'Construction project management', text: 'Practical project management with clear communication, from planning through to handover.', link: '/services/project-management', label: 'Explore project management', caption: 'Project management', alt: 'Construction professional reviewing architectural drawings during project planning' },
 ]
 
 const heroServices = [...services].sort((a, b) => (a.id === 'new-home-construction' ? -1 : b.id === 'new-home-construction' ? 1 : 0))
@@ -23,7 +23,7 @@ function HomePage() {
   return (
     <div className="home-redesign">
       <section className="showcase" aria-label="Discover DryStone">
-        {slides.map((item, i) => <img key={item.image} {...responsiveImage(item.image)} alt="" className={`showcase-image ${i === active ? 'is-active' : ''}`} fetchPriority={i === 0 ? 'high' : 'auto'} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />)}
+        {slides.map((item, i) => <img key={item.image} {...responsiveImage(item.image)} alt={item.alt} className={`showcase-image ${i === active ? 'is-active' : ''}`} fetchPriority={i === 0 ? 'high' : 'auto'} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />)}
         <div className="showcase-shade" />
         <div className="showcase-content page-width" key={active}>
           <p className="eyebrow light">{slide.eyebrow}</p>
@@ -61,7 +61,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="story-section"><div className="page-width story-grid"><div className="story-image"><img {...responsiveImage('/images/new-home-interior.jpeg', '(max-width: 1024px) 100vw, 50vw')} alt="Light-filled residential interior with carefully finished architectural details" loading="lazy" /><div className="image-label"><span>The DryStone approach</span><ArrowUpRight size={20} /></div></div><div className="story-copy"><p className="eyebrow">Built around you</p><h2>Good people.<br />Thoughtful work.</h2><p>Practical site experience and careful workmanship, from custom homes to specialist trade packages.</p><p>We work with homeowners, builders and design teams across NSW to bring plans, people and materials together.</p><div className="story-values"><span><Plus size={16} /> Clear communication</span><span><Plus size={16} /> Quality workmanship</span><span><Plus size={16} /> Hands-on coordination</span></div><Link to="/contact" className="text-link">Meet your building partner <ArrowRight size={18} /></Link></div></div></section>
+      <section className="story-section"><div className="page-width story-grid"><div className="story-image"><img {...responsiveImage('/images/new-home-interior.jpeg', '(max-width: 1024px) 100vw, 50vw')} alt="Light-filled residential interior with carefully finished architectural details" loading="lazy" /><div className="image-label"><span>The DryStone approach</span><ArrowUpRight size={20} /></div></div><div className="story-copy"><p className="eyebrow">Built around you</p><h2>Good people.<br />Thoughtful work.</h2><p>Practical site experience and careful workmanship, from custom homes to specialist trade packages.</p><p>We work with homeowners, builders and design teams across NSW to bring plans, people and materials together.</p><div className="story-values"><span><Plus size={16} /> Clear communication</span><span><Plus size={16} /> Quality workmanship</span><span><Plus size={16} /> Hands-on coordination</span></div><Link to="/contact" className="text-link">Request a building quote <ArrowRight size={18} /></Link></div></div></section>
 
       <section className="management-feature section-space">
         <div className="page-width management-feature-grid">
